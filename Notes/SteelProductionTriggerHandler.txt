@@ -1,0 +1,41 @@
+public class SteelProductionTriggerHandler {
+
+    public static void handleAfterUpdate(List<Steel_Production__c> newRecords, Map<Id, Steel_Production__c> oldRecords) {
+
+        List<AeroMetallix_Quality_Inspection__c> inspections = new List<AeroMetallix_Quality_Inspection__c>();
+
+
+
+        for (Steel_Production__c sp : newRecords) {
+
+            Steel_Production__c oldRecord = oldRecords.get(sp.Id);
+
+            if (sp.Quality_Check_Status__c == 'Passed' && oldRecord.Quality_Check_Status__c != 'Passed') {
+
+                AeroMetallix_Quality_Inspection__c qi = new AeroMetallix_Quality_Inspection__c(
+
+                    Steel_Production__c = sp.Id,
+
+                    Inspection_Date__c = Date.today(),
+
+                    Test_Result__c = 'Pending'
+
+                );
+
+                inspections.add(qi);
+
+            }
+
+        }
+
+
+
+        if (!inspections.isEmpty()) {
+
+            insert inspections;
+
+        }
+
+    }
+
+}

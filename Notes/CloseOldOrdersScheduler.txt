@@ -1,0 +1,11 @@
+global class CloseOldOrdersScheduler implements Schedulable {
+    global void execute(SchedulableContext sc) {
+        List<AeroMetallix_Order__c> oldOrders = [SELECT Id FROM AeroMetallix_Order__c WHERE Status__c = 'Processing' AND Order_Date__c <= LAST_N_DAYS:60];
+        for (AeroMetallix_Order__c ord : oldOrders) {
+            ord.Status__c = 'Canceled';
+        }
+        if (!oldOrders.isEmpty()) {
+            update oldOrders;
+        }
+    }
+}

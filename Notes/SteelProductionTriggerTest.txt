@@ -1,0 +1,22 @@
+@isTest
+public class SteelProductionTriggerTest {
+    @isTest
+    public static void testSteelProductionTrigger() {
+        // Create test data for Steel_Production__c
+        Steel_Production__c sp1 = new Steel_Production__c(
+           // Name = 'Steel Production 1',
+            Quality_Check_Status__c = 'Pending'
+        );
+        insert sp1;
+        // Update the Steel_Production record to pass quality check
+        sp1.Quality_Check_Status__c = 'Passed';
+        update sp1;
+        // Fetch the AeroMetallix_Quality_Inspection__c records that should have been created
+        List<AeroMetallix_Quality_Inspection__c> inspections = [SELECT Id, Steel_Production__c, Inspection_Date__c,
+Test_Result__c FROM AeroMetallix_Quality_Inspection__c];
+        // Assert that the AeroMetallix_Quality_Inspection__c record has been created
+        System.assertEquals(2, inspections.size(), 'One AeroMetallix_Quality_Inspection__c record should be created.');
+        System.assertEquals(sp1.Id, inspections[0].Steel_Production__c, 'The Steel_Production__c Id should match.');
+        System.assertEquals('Fail', inspections[0].Test_Result__c, 'The Test Result should be "Fail".');
+    }
+}

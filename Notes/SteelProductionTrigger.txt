@@ -1,0 +1,5 @@
+trigger SteelProductionTrigger on Steel_Production__c (after update) {
+if (Trigger.isAfter && Trigger.isUpdate) {
+SteelProductionTriggerHandler.handleAfterUpdate(Trigger.new, Trigger.oldMap);
+}
+}
